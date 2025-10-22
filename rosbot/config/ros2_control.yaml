@@ -1,0 +1,66 @@
+RosbotSystem:
+  ros__parameters:
+    update_rate: 100  # Hz ของ controller loop
+
+    # กำหนด joint ของล้อ 4 ล้อ
+    joints:
+      FL_J:
+        command_interfaces: ["velocity"]
+        state_interfaces: ["position", "velocity"]
+      FR_J:
+        command_interfaces: ["velocity"]
+        state_interfaces: ["position", "velocity"]
+      BL_J:
+        command_interfaces: ["velocity"]
+        state_interfaces: ["position", "velocity"]
+      BR_J:
+        command_interfaces: ["velocity"]
+        state_interfaces: ["position", "velocity"]
+
+# ================= Controller configuration =================
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+# Wheel velocity controllers สำหรับล้อแมคคานั่ม
+fl_velocity_controller:
+  ros__parameters:
+    type: "velocity_controllers/JointVelocityController"
+    joint: "FL_J"
+    command_interfaces: ["velocity"]
+    state_interfaces: ["position","velocity"]
+
+fr_velocity_controller:
+  ros__parameters:
+    type: "velocity_controllers/JointVelocityController"
+    joint: "FR_J"
+    command_interfaces: ["velocity"]
+    state_interfaces: ["position","velocity"]
+
+bl_velocity_controller:
+  ros__parameters:
+    type: "velocity_controllers/JointVelocityController"
+    joint: "BL_J"
+    command_interfaces: ["velocity"]
+    state_interfaces: ["position","velocity"]
+
+br_velocity_controller:
+  ros__parameters:
+    type: "velocity_controllers/JointVelocityController"
+    joint: "BR_J"
+    command_interfaces: ["velocity"]
+    state_interfaces: ["position","velocity"]
+
+# ================= Optional Mecanum Teleop / Diff Controller ================
+mecanum_controller:
+  ros__parameters:
+    type: "diff_drive_controller/DiffDriveController"
+    left_wheel_names: ["FL_J","BL_J"]
+    right_wheel_names: ["FR_J","BR_J"]
+    wheel_separation: 0.24
+    wheel_radius: 0.05
+    cmd_vel_timeout: 0.25
+    publish_rate: 50
+    base_frame_id: "BASE_LINK"
+    enable_odom_tf: true
+

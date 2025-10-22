@@ -1,0 +1,203 @@
+<robot name="rosbot">
+
+  <!-- เพิ่ม world link เพื่อหมุนทั้งโมเดลจาก Z-up → Y-up -->
+  <link name="world"/>
+  <joint name="base_to_world" type="fixed">
+    <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+    <parent link="world"/>
+    <child link="BASE_LINK"/>
+  </joint>
+
+  <!-- BASE_LINK -->
+  <link name="BASE_LINK">
+    <inertial>
+      <origin xyz="0.01765 0.05408 -0.00254" rpy="-1.5708 0 0"/>
+      <mass value="2.4457"/>
+      <inertia ixx="0.006829" ixy="0" ixz="0"
+               iyy="0.017487" iyz="0" izz="0.011182"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/BASE_LINK.STL"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/BASE_LINK.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ล้อ FL -->
+  <link name="FL_Link">
+    <inertial>
+      <origin xyz="0 0 0.00396" rpy="0 0 0"/>
+      <mass value="0.286"/>
+      <inertia ixx="8.57e-05" ixy="0" ixz="0"
+               iyy="8.57e-05" iyz="0" izz="0.000101"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/FL_Link.STL"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/FL_Link.STL"/>
+      </geometry>
+    </collision>
+  </link>l
+  <joint name="FL_J" type="continuous">
+    <origin xyz="0.12 0.024 -0.157476" rpy="0 0 0"/>
+    <parent link="BASE_LINK"/>
+    <child link="FL_Link"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+
+  <!-- ล้อ FR -->
+  <link name="FR_Link">
+    <inertial>
+      <origin xyz="0 0 0.004026" rpy="0 0 0"/>
+      <mass value="0.286"/>
+      <inertia ixx="8.57e-05" ixy="0" ixz="0"
+               iyy="8.57e-05" iyz="0" izz="0.000101"/>
+    </inertial>
+    <visual>
+      <geometry>l
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/FR_Link.STL"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/FR_Link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_J" type="continuous">
+    <origin xyz="0.12 0.024 0.157911" rpy="3.14159 0 3.14159"/>
+    <parent link="BASE_LINK"/>
+    <child link="FR_Link"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <!-- ล้อ BL -->
+  <link name="BL_Link">
+    <inertial>
+      <origin xyz="0 0 0.00396" rpy="0 0 0"/>
+      <mass value="0.286"/>
+      <inertia ixx="8.57e-05" ixy="0" ixz="0"
+               iyy="8.57e-05" iyz="0" izz="0.000101"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/BL_Link.STL"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/BL_Link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="BL_J" type="continuous">
+    <origin xyz="-0.12 0.024 -0.157476" rpy="0 0 0"/>
+    <parent link="BASE_LINK"/>
+    <child link="BL_Link"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+
+  <!-- ล้อ BR -->
+  <link name="BR_Link">
+    <inertial>
+      <origin xyz="0 0 0.00396" rpy="0 0 0"/>
+      <mass value="0.286"/>
+      <inertia ixx="8.57e-05" ixy="0" ixz="0"
+               iyy="8.57e-05" iyz="0" izz="0.000101"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/BR_Link.STL"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/BR_Link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="BR_J" type="continuous">
+    <origin xyz="-0.12 0.024 0.157477" rpy="3.14159 0 3.14159"/>
+    <parent link="BASE_LINK"/>
+    <child link="BR_Link"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <!-- Payload -->
+  <link name="RP_Link">
+    <inertial>
+      <origin xyz="0.000208 -0.022432 -0.006767" rpy="0 0 0"/>
+      <mass value="1.330769"/>
+      <inertia ixx="0.0009607" ixy="0" ixz="0"
+               iyy="0.001098" iyz="0" izz="0.0006149"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/RP_Link.STL"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="/home/banh/rosbot/src/rosbot/meshes/RP_Link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RP_J" type="fixed">
+    <origin xyz="0.091663 0.1797 0.003854" rpy="0 0 0"/>
+    <parent link="BASE_LINK"/>
+    <child link="RP_Link"/>
+  </joint>
+
+  <!-- ================= ROS2 Control ================= -->
+  <ros2_control name="RosbotSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+
+    <!-- Wheels -->
+    <joint name="FL_J">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="FR_J">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="BL_J">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="BR_J">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <!-- Gazebo ROS2 Control Plugin -->
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <robot_param>robot_description</robot_param>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+      <parameters>/home/banh/rosbot/src/rosbot/config/ros2_control.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+</robot>

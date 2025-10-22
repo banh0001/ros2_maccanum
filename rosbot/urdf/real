@@ -1,0 +1,195 @@
+
+<robot name="rosbot">
+
+  <!-- ✅ เพิ่ม world link เพื่อหมุนทั้งโมเดลจาก Z-up → Y-up -->
+  <link name="world" />
+  <joint name="base_to_world" type="fixed">
+    <origin xyz="0 0 0" rpy="1.5708 0 0" />
+    <parent link="world" />
+    <child link="BASE_LINK" />
+  </joint>
+  <!-- ✅ สิ้นสุดส่วนหมุนโมเดล -->
+
+  <link name="BASE_LINK">
+    <inertial>
+      <origin xyz="0.0176545077778415 0.0540885821884505 -0.00253955287461244" rpy="-1.5708 0 0" />
+      <mass value="2.44567374295426" />
+      <inertia ixx="0.00682939187290305" ixy="2.48357138196783E-07" ixz="4.21222067456724E-05"
+               iyy="0.0174870548271043" iyz="-6.23809767811294E-07" izz="0.0111818124983071" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/BASE_LINK.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/BASE_LINK.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="FL_Link">
+    <inertial>
+      <origin xyz="-1.6608178721178E-10 2.16527296093005E-10 0.00396279031912097" rpy="0 0 0" />
+      <mass value="0.286092082957951" />
+      <inertia ixx="8.5714571956659E-05" ixy="-4.15917469473257E-15" ixz="6.27838381816058E-14"
+               iyy="8.57145719618371E-05" iyz="-7.88956725114897E-15" izz="0.000101042586696141" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/FL_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/FL_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FL_J" type="continuous">
+    <origin xyz="0.120000174962347 0.0239999999999988 -0.157476356244262" rpy="0 0 0" />
+    <parent link="BASE_LINK" />
+    <child link="FL_Link" />
+    <axis xyz="0 0 -1" />
+  </joint>
+
+  <link name="BL_Link">
+    <inertial>
+      <origin xyz="-1.51867626113633E-10 2.4078386506865E-10 0.00396279031912225" rpy="0 0 0" />
+      <mass value="0.286092082957799" />
+      <inertia ixx="8.57145719561609E-05" ixy="1.19488371246631E-15" ixz="3.93565910751388E-14"
+               iyy="8.57145719634327E-05" iyz="-1.06006571746976E-14" izz="0.000101042586697242" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/BL_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/BL_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="BL_J" type="continuous">
+    <origin xyz="-0.119999825037653 0.0239999999999983 -0.157476356244262" rpy="0 0 0" />
+    <parent link="BASE_LINK" />
+    <child link="BL_Link" />
+    <axis xyz="0 0 -1" />
+  </joint>
+
+  <link name="FR_Link">
+    <inertial>
+      <origin xyz="-5.10989028867925E-11 -3.31666277775255E-10 0.00402616895830621" rpy="0 0 0" />
+      <mass value="0.286091987354373" />
+      <inertia ixx="8.57130847482969E-05" ixy="3.60292928592464E-16" ixz="-1.16529191647596E-12"
+               iyy="8.57130847504207E-05" iyz="1.87399715234983E-13" izz="0.000101028134933603" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/FR_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/FR_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FR_J" type="continuous">
+    <origin xyz="0.120000174962347 0.0239999999999987 0.157911494498921" rpy="3.14159265358979 0 3.14159265358979" />
+    <parent link="BASE_LINK" />
+    <child link="FR_Link" />
+    <axis xyz="0 0 1" />
+  </joint>
+
+  <link name="BR_Link">
+    <inertial>
+      <origin xyz="-1.22838907448686E-10 2.68769756450737E-10 0.00396279031911734" rpy="0 0 0" />
+      <mass value="0.286092082958006" />
+      <inertia ixx="8.57145719608352E-05" ixy="5.12345252548203E-15" ixz="1.1596852282648E-14"
+               iyy="8.57145719568718E-05" iyz="-3.40532562432144E-15" izz="0.000101042586695421" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/BR_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/BR_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="BR_J" type="continuous">
+    <origin xyz="-0.119999825037651 0.0239999999999989 0.157477489909584" rpy="3.14159265358979 0 3.14159265358979" />
+    <parent link="BASE_LINK" />
+    <child link="BR_Link" />
+    <axis xyz="0 0 1" />
+  </joint>
+
+  <link name="RP_Link">
+    <inertial>
+      <origin xyz="0.000207827566854585 -0.0224318722671597 -0.00676653011666362" rpy="0 0 0" />
+      <mass value="1.33076913637071" />
+      <inertia ixx="0.000960697335617223" ixy="3.09162986587581E-06" ixz="-8.01984318975131E-07"
+               iyy="0.00109815200027136" iyz="-0.00015824302591117" izz="0.00061491794045409" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/RP_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rosbot/meshes/RP_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RP_J" type="fixed">
+    <origin xyz="0.0916629797999934 0.1797 0.00385413629905362" rpy="0 0 0" />
+    <parent link="BASE_LINK" />
+    <child link="RP_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  
+  
+  
+
+</robot>
